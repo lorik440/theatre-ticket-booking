@@ -55,3 +55,7 @@ theatre-tickets/
 - Pagination for show listings and booking history
 - Email notifications for booking confirmations and cancellations
 - User-friendly interface with intuitive navigation
+
+### Booking Rules
+The proposed MVP booking behavior and its database responsibilities are documented in
+[docs/booking-rules.md](docs/booking-rules.md).
