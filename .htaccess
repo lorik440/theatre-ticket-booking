@@ -1,0 +1,7 @@
+Options -Indexes
+DirectoryIndex index.php
+Require local
+RewriteEngine On
+RewriteRule ^(?:\.git|web_ADW_AI_Knowledge|config|data|database|docs|includes|tools|tests)(?:/|$) - [F,NC]
+RewriteRule ^(?:\.gitignore|AGENTS\.md|README\.md|start\.ps1)$ - [F,NC]
+RewriteRule ^index\.html$ index.php [L]
