@@ -1,12 +1,17 @@
 <?php
 // Menaxhimi i sesionit, CSRF dhe autorizimit.
 
+ini_set('session.use_strict_mode', '1');
+ini_set('session.use_only_cookies', '1');
+
 session_name('skena');
 session_set_cookie_params([
     'path'     => BASE,
     'httponly' => true,
     'samesite' => 'Lax',
-    'secure'   => isset($_SERVER['HTTPS']),
+    'secure'   => (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off')
+        || (string) ($_SERVER['SERVER_PORT'] ?? '') === '443'
+        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https',
 ]);
 session_start();
 

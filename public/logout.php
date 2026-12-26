@@ -14,7 +14,9 @@ setcookie(session_name(), '', [
     'path'     => BASE,
     'httponly' => true,
     'samesite' => 'Lax',
-    'secure'   => isset($_SERVER['HTTPS']),
+    'secure'   => (!empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off')
+        || (string) ($_SERVER['SERVER_PORT'] ?? '') === '443'
+        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https',
 ]);
 
 session_destroy();

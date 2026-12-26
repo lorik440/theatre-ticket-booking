@@ -3,6 +3,7 @@ database/.env
 data/*.txt
 !data/about.txt
 data/receipts/*.txt
+data/login-attempts.json
 public/uploads/posters/*.jpg
 public/uploads/posters/*.png
 *.log

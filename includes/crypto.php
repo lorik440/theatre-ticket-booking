@@ -12,10 +12,15 @@ function ticketKey(): string
         if (!$handle) {
             throw new RuntimeException('Nuk mund të krijohet skedari i çelësit: ' . $file);
         }
-        fwrite($handle, random_bytes(32));
+        chmod($file, 0600);
+        if (fwrite($handle, random_bytes(32)) !== 32) {
+            fclose($handle);
+            throw new RuntimeException('Nuk mund të ruhet çelësi i biletave.');
+        }
         fclose($handle);
     }
 
+    @chmod($file, 0600);
     $key = file_get_contents($file);
     if (strlen($key) !== 32) {
         throw new RuntimeException('Çelësi mungon.');

@@ -8,28 +8,35 @@ if ($post) {
     $login    = field('login') ?: field('email');
     $password = $_POST['password'] ?? null;
 
-    $account = sql(
-        'SELECT * FROM perdoruesit WHERE aktiv = 1 AND (email = ? OR emri_perdoruesit = ?)',
-        [$login, $login]
-    )->fetch();
+    if (loginBlocked()) {
+        http_response_code(429);
+        $error = tr('Shumë tentativa hyrjeje. Provo përsëri pas 15 minutash.');
+    } else {
+        $account = sql(
+            'SELECT * FROM perdoruesit WHERE aktiv = 1 AND (email = ? OR emri_perdoruesit = ?)',
+            [$login, $login]
+        )->fetch();
 
-    if ($account && is_string($password) && password_verify($password, $account['fjalekalimi_hash'])) {
-        $next = number($_SESSION['next'] ?? 0);
-        session_regenerate_id(true);
-        $_SESSION = ['user_id' => $account['id'], 'role' => $account['roli']];
+        if ($account && is_string($password) && password_verify($password, $account['fjalekalimi_hash'])) {
+            clearLoginFailures();
+            $next = number($_SESSION['next'] ?? 0);
+            session_regenerate_id(true);
+            $_SESSION = ['user_id' => $account['id'], 'role' => $account['roli']];
 
-        // Ridrejto te faqja ku përdoruesi donte të shkonte para kyçjes.
-        $review = number($_GET['review'] ?? 0);
-        if ($review) {
-            go("show-details.php?id=$review#reviews");
+            // Ridrejto te faqja ku përdoruesi donte të shkonte para kyçjes.
+            $review = number($_GET['review'] ?? 0);
+            if ($review) {
+                go("show-details.php?id=$review#reviews");
+            }
+            go($next
+                ? 'buy-ticket.php?id=' . $next
+                : ($account['roli'] === 'admin' ? 'admin/dashboard.php' : 'index.php')
+            );
         }
-        go($next
-            ? 'buy-ticket.php?id=' . $next
-            : ($account['roli'] === 'admin' ? 'admin/dashboard.php' : 'index.php')
-        );
-    }
 
-    $error = tr('Kontrollo emrin e përdoruesit, emailin ose fjalëkalimin.');
+        recordLoginFailure();
+        $error = tr('Kontrollo emrin e përdoruesit, emailin ose fjalëkalimin.');
+    }
 }
 
 require __DIR__ . '/../includes/header.php';

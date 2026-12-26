@@ -6,6 +6,7 @@ Aktivizo MySQL në XAMPP. Në PowerShell, nga dosja e projektit, ekzekuto
 `C:\xampp\php\php.exe -S 127.0.0.1:8765 -t public router.php` dhe hap http://127.0.0.1:8765/.
 Mund të përdorësh edhe start.ps1. `public/` është rrënja e dokumenteve; konfigurimi dhe të dhënat private qëndrojnë jashtë saj.
 Në Apache kërkohet AllowOverride për rregullat .htaccess. Mos publiko konfigurimin lokal në internet.
+Në SillyDev, aktivizo Always use HTTPS dhe te Settings → Folders without PHP shto `/uploads`; hosti nuk lexon `.htaccess`. Skedari `public/_headers` vendos titujt e sigurisë për faqet statike.
 
 ## Databaza
 Përdoret teatri ekzistues. Vetëm për një instalim të ri importo në phpMyAdmin skedarët SQL të database/ sipas rendit 01–04. Skema, procedurat, trigger-at dhe të dhënat demo ndodhen në këta katër skedarë.
