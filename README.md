@@ -9,7 +9,7 @@ Në Apache kërkohet AllowOverride për rregullat .htaccess. Mos publiko konfigu
 
 ## Databaza
 Përdoret teatri ekzistues. Vetëm për një instalim të ri importo në phpMyAdmin skedarët SQL të database/ sipas rendit 01–04. Skema, procedurat, trigger-at dhe të dhënat demo ndodhen në këta katër skedarë.
-Konfigurimi lexon THEATRE_DB_HOST, THEATRE_DB, THEATRE_USER dhe THEATRE_PASSWORD; si parazgjedhje përdor lidhjen lokale të XAMPP. Ruaj një kopje private të config/key.bin bashkë me kopjet rezervë të databazës. Pa atë çelës nuk lexohen kodet ekzistuese.
+Konfigurimi lexon kredencialet nga database/.env; variablat e mjedisit THEATRE_DB_HOST, THEATRE_DB, THEATRE_USER dhe THEATRE_PASSWORD kanë përparësi. Kopjo database/.env.example te database/.env dhe plotëso vlerat. Skedari .env përjashtohet nga Git; krijoje veçmas në host ose përdor variablat e tij të mjedisit. Ruaj një kopje private të config/key.bin bashkë me kopjet rezervë të databazës. Pa atë çelës nuk lexohen kodet ekzistuese.
 
 Për administrator të ri përdor një adresë të papërdorur dhe ruaj fjalëkalimin që shfaqet një herë.
 ```powershell

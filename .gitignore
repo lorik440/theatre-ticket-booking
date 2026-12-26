@@ -1,4 +1,5 @@
 config/key.bin
+database/.env
 data/*.txt
 !data/about.txt
 data/receipts/*.txt

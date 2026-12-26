@@ -72,6 +72,8 @@
 | `database/02-procedurat.sql` | Krijon pamjen e çmimeve me oferta dhe procedurat për rezervim, anulim dhe listën e biletave personale. |
 | `database/03-triggerat.sql` | Regjistron ndryshimet e rezervimeve, liron ulëset pas anulimit dhe kontrollon moshën minimale. |
 | `database/04-te-dhenat-demo.sql` | Shton njëmbëdhjetë pjesë demo, oraret dhe ofertat me data relative ndaj ditës së importit. |
+| `database/.env.example` | Shembull privat i konfigurimit të lidhjes me databazën. Kopjoje te `.env` dhe plotëso kredencialet. |
+| `database/.env` | Kredencialet lokale; përjashtohet nga Git dhe nuk duhet publikuar. |
 
 ## Pamja, konfigurimi dhe skedarët lokalë
 
