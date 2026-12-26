@@ -102,7 +102,6 @@ input{width:100%}button{cursor:pointer}
 <tr><th>includes/functions.php</th><td>Ndihmësit sql, rows, e, go dhe stopPage. Formatimi i datave, posteri, kodi i ulëses, programi dhe çmimi.</td></tr>
 <tr><th>includes/filters.php</th><td>Kontrollon tipat, kufijtë numerikë, emailin, tekstin, fjalëkalimin, datëlindjen dhe moshën në ditën e shfaqjes.</td></tr>
 <tr><th>includes/auth.php</th><td>Sesioni skadon pas 30 minutash pasiviteti. Kontrollon tokenin CSRF, gjendjen e llogarisë dhe rolin në çdo kërkesë.</td></tr>
-<tr><th>includes/checkout.php</th><td>Lexon orarin, mban deri në 10 formularë në sesion, konsumon kodin një herë, kontrollon ulëset dhe thërret procedurën.</td></tr>
 <tr><th>includes/scheduling.php</th><td>Analizon datën e ardhshme dhe kontrollon mbivendosjet e orareve kur shtohet orar apo zgjatet pjesa.</td></tr>
 <tr><th>includes/crypto.php</th><td>Gjeneron çelës lokal herën e parë. Përdor AES-256-GCM për kodet e biletave dhe verifikon etiketën gjatë leximit.</td></tr>
 <tr><th>includes/file-tools.php</th><td>Shkruan rreshta JSON me LOCK_EX. Kontrollon madhësinë, MIME, prapashtesën dhe imazhin para ruajtjes me emër të rastësishëm.</td></tr>
@@ -111,39 +110,20 @@ input{width:100%}button{cursor:pointer}
 <tr><th>includes/header.php</th><td>Hap dokumentin HTML, vendos gjuhën e temën, lidh CSS dhe JavaScript dhe paraqet mesazhet.</td></tr>
 <tr><th>includes/menu.php</th><td>Përgatit lidhjet e vizitorit, klientit dhe administratorit. Autorizimi zbatohet edhe në server.</td></tr>
 <tr><th>includes/footer.php</th><td>Kontakti, viti dhe formulari i temës. Mbyll faqen.</td></tr>
-<tr><th>includes/account-form.php</th><td>Formular i përbashkët për hyrjen dhe regjistrimin me fusha shtesë sipas rastit.</td></tr>
-<tr><th>includes/birth-field.php</th><td>Kontrolli date me kufi maksimal sot, i përdorur në dy formularë.</td></tr>
-<tr><th>includes/carousel.php</th><td>Përzgjedh deri në gjashtë prezantime. I jep përparësi pjesës më të re me foto dhe vende të lira.</td></tr>
 <tr><th>includes/cards.php</th><td>Paraqet posterin, zhanrin, moshën, kohëzgjatjen, mesataren, orarin dhe çmimin.</td></tr>
 <tr><th>includes/search.php</th><td>Formular GET për titullin, zhanrin dhe datën. Mban zgjedhjen gjatë ndryshimit të gjuhës.</td></tr>
-<tr><th>includes/genres.php</th><td>Krijon lidhje për zhanret që gjenden në program.</td></tr>
-<tr><th>includes/offers.php</th><td>Rendit ofertat me vende të lira. Çdo kartë lidhet me orarin përkatës.</td></tr>
-<tr><th>includes/faq.php</th><td>Pyetje të shpeshta për biletat, zbritjet dhe anulimet.</td></tr>
 <tr><th>includes/seat-picker.php</th><td>Ndërton rreshta me 10 ulëse. Shënon vendet e zëna, dy rreshtat VIP, çmimet dhe totalin.</td></tr>
-<tr><th>includes/payment-demo.php</th><td>Dy zgjedhje rezervimi. Kartela është ilustrim me të dhëna fiktive. Nuk kërkohen të dhëna bankare.</td></tr>
 <tr><th>includes/bookings.php</th><td>Liston biletat dhe trajton anulimin. Grupon ulëset sipas rezervimit dhe shfaq QR-në dekorative për klientin.</td></tr>
-<tr><th>includes/reviews.php</th><td>Përpunon shtimin, ndryshimin ose fshirjen nga autori. Merr komentet publike dhe llogarit mesataren.</td></tr>
-<tr><th>includes/review-section.php</th><td>Vizaton yjet, komentin, butonat e autorit dhe listën publike.</td></tr></table>
-<h3>Databaza sipas rendit të instalimit</h3><table><tr><th>database/01-skema.sql</th><td>Krijon teatri dhe pesë tabelat fillestare me çelësat, lidhjet dhe kufijtë.</td></tr>
-<tr><th>database/02-procedurat.sql</th><td>Krijon procedurat fillestare për blerje, anulim, disponueshmëri, listën e programit dhe rezervimet personale.</td></tr>
-<tr><th>database/03-triggerat.sql</th><td>Tre trigger-a për historikun pas INSERT, UPDATE dhe DELETE të rezervimeve.</td></tr>
-<tr><th>database/04-te-dhenat-demo.sql</th><td>Katër pjesët dhe oraret fillestare. Datat varen nga dita e instalimit.</td></tr>
-<tr><th>database/05-ofertat.sql</th><td>Krijon ofertat, pamjen programi_me_oferta dhe procedurën e hershme me verifikim çmimi.</td></tr>
-<tr><th>database/06-oferta-demo.sql</th><td>Vendos zbritjet e tre orareve demo.</td></tr>
-<tr><th>database/07-uleset.sql</th><td>Shton ulëset e numëruara dhe trigger-in e lirimit. Versioni i parë i procedurës për ulëse zëvendësohet në 12.</td></tr>
-<tr><th>database/08-programi.sql</th><td>Shton shtatë pjesë dhe oraret e tyre.</td></tr>
-<tr><th>database/09-vleresimet.sql</th><td>Lidh autorin me pjesën. Një vlerësim nga 1 deri në 5 për çdo çift.</td></tr>
-<tr><th>database/10-username.sql</th><td>Shton emrin unik të përdoruesit. Llogaritë pa username mund të hyjnë me email.</td></tr>
-<tr><th>database/11-moderimi.sql</th><td>Shton flamurin publik për fshehjen e vlerësimeve.</td></tr>
-<tr><th>database/12-vip.sql</th><td>Shton vip dhe përkufizimin përfundimtar të sp_rezervo_uleset me shtesën 50%.</td></tr>
-<tr><th>database/13-mosha.sql</th><td>Shton moshën minimale dhe përshkrimet e 11 pjesëve demo.</td></tr>
-<tr><th>database/14-datelindja.sql</th><td>Shton datëlindjen dhe kontrollin e moshës para INSERT në rezervimet.</td></tr></table>
+<h3>Databaza sipas rendit të instalimit</h3><table><tr><th>database/01-skema.sql</th><td>Krijon tabelat e përdoruesve, pjesëve, shfaqjeve, ofertave, rezervimeve, ulëseve, vlerësimeve dhe historikut.</td></tr>
+<tr><th>database/02-procedurat.sql</th><td>Krijon pamjen e çmimeve me oferta dhe procedurat për rezervim, anulim dhe biletat personale.</td></tr>
+<tr><th>database/03-triggerat.sql</th><td>Regjistron ndryshimet, liron ulëset pas anulimit dhe kontrollon moshën minimale.</td></tr>
+<tr><th>database/04-te-dhenat-demo.sql</th><td>Shton njëmbëdhjetë pjesë demo, oraret dhe ofertat me data relative ndaj importit.</td></tr></table>
 <h3>Pamja, konfigurimi dhe skedarët lokalë</h3><table><tr><th>assets/css/style.css</th><td>Ngjyrat, temat, pamja responsive, kartat, harta, profili, paneli dhe formularët.</td></tr>
 <tr><th>assets/js/main.js</th><td>Rotacioni çdo 6.5 sekonda, pauza, përzgjedhja e ulëseve, totali në cent dhe etiketa e pagesës.</td></tr>
 <tr><th>assets/js/preview.js</th><td>Paraqet foton lokale, titullin, datat, moshën dhe çmimin para publikimit.</td></tr>
 <tr><th>assets/art/</th><td>crown.jpeg për Hamletin, bird.png për Shkaba, swan.jpeg për baletin dhe mask.jpeg për Rigoleton. Posterat e tjerë janë matilda.jpeg, mamma.jpeg, lion.jpeg, wicked.jpeg, les.png, mouse.jpeg dhe witness.jpeg.</td></tr>
 <tr><th>assets/art/*.svg</th><td>bird, crown, mask dhe swan janë ilustrime rezervë. ticket-demo.svg është QR dekorative pa përmbajtje bilete.</td></tr>
-<tr><th>config/database.php</th><td>PDO me utf8mb4, përjashtime dhe prepared statements native. Lexon THEATRE_DB, THEATRE_USER dhe THEATRE_PASSWORD.</td></tr>
+<tr><th>config/database.php</th><td>PDO me utf8mb4, përjashtime dhe prepared statements native. Lexon THEATRE_DB_HOST, THEATRE_DB, THEATRE_USER dhe THEATRE_PASSWORD.</td></tr>
 <tr><th>config/key.bin</th><td>Çelësi privat 32 bajte i kodeve të biletave. Duhet kopje rezervë private. Mos e shpërnda.</td></tr>
 <tr><th>data/about.txt</th><td>Teksti hyrës i faqes Rreth nesh.</td></tr>
 <tr><th>data/messages.txt</th><td>Krijohet pas kontaktit të parë. Çdo rresht mban kohën, emailin dhe mesazhin.</td></tr>
