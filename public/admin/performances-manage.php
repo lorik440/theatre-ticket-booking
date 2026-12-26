@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/../includes/bootstrap.php';
-require_once __DIR__ . '/../includes/scheduling.php';
+require_once __DIR__ . '/../../includes/bootstrap.php';
+require_once __DIR__ . '/../../includes/scheduling.php';
 
 requireAdmin();
 
@@ -73,7 +73,7 @@ if ($post) {
     }
 }
 
-require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../../includes/header.php';
 ?>
 
 <h2><?= tr('Oraret ·') ?> <a href="performances-manage.php"><?= tr('Shto orar') ?></a></h2>
@@ -128,4 +128,4 @@ require __DIR__ . '/../includes/header.php';
     <?php endif ?>
 </form>
 
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/footer.php'; ?>

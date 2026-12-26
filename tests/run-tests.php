@@ -147,15 +147,15 @@ $input=['token'=>$token,'age'=>13,'name'=>'Premiera QA','description'=>'Test pub
     'minutes'=>90,'date'=>date('Y-m-d\TH:i',time()+86400),'hall'=>'Studio','price'=>10,'discount'=>20,'size'=>35];
 visit($publish,$input);
 check(!sql("SELECT id FROM pjeset WHERE titulli='Premiera QA'")->fetch(),'required image');
-$input['poster']=new CURLFile(__DIR__.'/../assets/art/swan.jpeg','image/jpeg','sample.jpg');
+$input['poster']=new CURLFile(__DIR__.'/../public/assets/art/swan.jpeg','image/jpeg','sample.jpg');
 $detail=visit($publish,$input);
 $record=sql("SELECT p.posteri,s.* FROM programi_me_oferta s JOIN pjeset p ON p.id=s.pjesa_id WHERE titulli='Premiera QA'")->fetch();
 check($record && $record['ulset_e_lira']==35 && $record['cmimi']==8 && str_contains($detail,'Test publikimi') && str_contains($detail,'13+'),'publish full show');
 $image='uploads/posters/'.$record['posteri'];
 check(str_contains(visit(''),$image) && str_contains(visit('shows.php'),$image) && str_contains($detail,$image),'public pages');
-check(visit($image)===file_get_contents(__DIR__.'/../assets/art/swan.jpeg'),'photo served');
+check(visit($image)===file_get_contents(__DIR__.'/../public/assets/art/swan.jpeg'),'photo served');
 check(str_contains(visit($publish,$input),'Kjo pjesë ekziston'),'duplicate blocked');
-if(preg_match('/^[a-f0-9]{32}\.jpg$/D',$record['posteri'])) unlink(__DIR__.'/../'.$image);
+if(preg_match('/^[a-f0-9]{32}\.jpg$/D',$record['posteri'])) unlink(__DIR__.'/../public/'.$image);
 $profile=visit('profile.php');
 check(str_contains($profile,date('d.m.Y',strtotime($birthday))),'profile birth');
 $newMail='new-'.bin2hex(random_bytes(5)).'@example.org';

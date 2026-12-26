@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../includes/bootstrap.php';
+require_once __DIR__ . '/../../includes/bootstrap.php';
 
 requireAdmin();
 
@@ -28,7 +28,7 @@ if ($post) {
     }
 }
 
-require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../../includes/header.php';
 ?>
 
 <h1><?= tr('Ofertat') ?></h1>
@@ -46,4 +46,4 @@ require __DIR__ . '/../includes/header.php';
 </form>
 <?php endforeach ?>
 
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/footer.php'; ?>

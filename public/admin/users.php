@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../includes/bootstrap.php';
+require_once __DIR__ . '/../../includes/bootstrap.php';
 
 requireAdmin();
 
@@ -34,7 +34,7 @@ $users = rows(
     [$term, $term, $term]
 );
 
-require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../../includes/header.php';
 ?>
 
 <h2><?= tr('Përdoruesit') ?></h2>
@@ -76,4 +76,4 @@ require __DIR__ . '/../includes/header.php';
 </article>
 <?php endforeach ?>
 
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/footer.php'; ?>

@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/bootstrap.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
 
 // Dil vetëm nëpërmjet POST (mbron nga logout-i i padëshiruar nëpërmjet linkut).
 if (!$post) {

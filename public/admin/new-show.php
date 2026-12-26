@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/../includes/bootstrap.php';
-require_once __DIR__ . '/../includes/scheduling.php';
-require_once __DIR__ . '/../includes/file-tools.php';
+require_once __DIR__ . '/../../includes/bootstrap.php';
+require_once __DIR__ . '/../../includes/scheduling.php';
+require_once __DIR__ . '/../../includes/file-tools.php';
 
 requireAdmin();
 
@@ -79,7 +79,7 @@ if ($post) {
     }
 }
 
-require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../../includes/header.php';
 ?>
 
 <small><?= tr('Administrimi · Programi') ?></small>
@@ -186,4 +186,4 @@ require __DIR__ . '/../includes/header.php';
 
 <script src="../assets/js/preview.js"></script>
 
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/footer.php'; ?>

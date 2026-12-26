@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/bootstrap.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
 
 $title = tr('Programi');
 $q     = field('q', $_GET);
@@ -27,18 +27,18 @@ foreach (upcoming() as $play) {
     $groups[monthName($time) . date(' Y', $time)][] = $play;
 }
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <h1><?= tr('Programi') ?></h1>
 
-<?php require __DIR__ . '/includes/search.php'; ?>
+<?php require __DIR__ . '/../includes/search.php'; ?>
 
 <?php if (!$groups) $groups[tr('Rezultatet')] = []; ?>
 
 <?php foreach ($groups as $month => $shows): ?>
 <h2><?= e($month) ?></h2>
-<?php require __DIR__ . '/includes/cards.php'; ?>
+<?php require __DIR__ . '/../includes/cards.php'; ?>
 <?php endforeach ?>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

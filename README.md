@@ -3,8 +3,8 @@
 [Harta e projektit, diagramet dhe raporti i kontrollit](docs/projekti.html) · [Lista e skedarëve](docs/struktura.md) · [Testimi](tests/checklist.md)
 
 Aktivizo MySQL në XAMPP. Në PowerShell, nga dosja e projektit, ekzekuto
-`C:\xampp\php\php.exe -S 127.0.0.1:8765 router.php` dhe hap http://127.0.0.1:8765/.
-Mund të përdorësh edhe start.ps1. Router-i bllokon qasjen publike në skedarët privatë.
+`C:\xampp\php\php.exe -S 127.0.0.1:8765 -t public router.php` dhe hap http://127.0.0.1:8765/.
+Mund të përdorësh edhe start.ps1. `public/` është rrënja e dokumenteve; konfigurimi dhe të dhënat private qëndrojnë jashtë saj.
 Në Apache kërkohet AllowOverride për rregullat .htaccess. Mos publiko konfigurimin lokal në internet.
 
 ## Databaza
@@ -17,19 +17,19 @@ C:\xampp\php\php.exe tools\create-user.php "Emri Mbiemri" admin@example.com admi
 ```
 
 ## Organizimi
-- index.php, shows.php dhe show-details.php shfaqin programin. Kërkimi sipas titullit, zhanrit dhe datës merr frymëzim nga [London Theatre Direct](https://www.londontheatredirect.com/).
-- register.php, login.php dhe logout.php menaxhojnë llogaritë.
-- buy-ticket.php dhe my-tickets.php përdorin procedurat transaksionale. Biletat kanë ulëse të numëruara dhe nuk përfshijnë pagesë reale.
-- admin/ përmban menaxhimin e pjesëve, orareve, rezervimeve dhe historikut.
+- public/index.php, public/shows.php dhe public/show-details.php shfaqin programin. Kërkimi sipas titullit, zhanrit dhe datës merr frymëzim nga [London Theatre Direct](https://www.londontheatredirect.com/).
+- public/register.php, public/login.php dhe public/logout.php menaxhojnë llogaritë.
+- public/buy-ticket.php dhe public/my-tickets.php përdorin procedurat transaksionale. Biletat kanë ulëse të numëruara dhe nuk përfshijnë pagesë reale.
+- public/admin/ përmban menaxhimin e pjesëve, orareve, rezervimeve dhe historikut.
 - includes/ përmban fragmentet e faqes, autorizimin, filtrat, enkriptimin dhe punën me skedarë.
-- assets/ përmban ilustrimet SVG, CSS dhe llogaritjen e çmimit me JavaScript. uploads/posters/ mban posterët e ngarkuar.
+- public/assets/ përmban ilustrimet SVG, CSS dhe llogaritjen e çmimit me JavaScript. public/uploads/posters/ mban posterët e ngarkuar.
 - data/ mban tekstin informues, mesazhet lokale dhe dëftesat. Kontakti nuk dërgon email.
 - tests/ përmban provat HTTP. tools/ mban komandat CLI.
 
 ## Programi, rezervimet dhe ofertat
 Skedari 01 krijon tabelat e pjesëve, shfaqjeve, rezervimeve, ulëseve, ofertave, vlerësimeve dhe historikut. Skedari 02 krijon pamjen programi_me_oferta dhe procedurat për rezervim, anulim dhe listën e biletave personale. Skedari 03 regjistron historikun, liron ulëset pas anulimit dhe kontrollon moshën. Skedari 04 shton programin demo, oraret dhe ofertat. Ulëset ndahen në rreshta me nga dhjetë vende; dy rreshtat e fundit janë VIP me çmim 50% më të lartë. Blerjet ekzistuese ruajnë totalin fillestar. Nëse çmimi ndryshon para konfirmimit, kërkohet konfirmim i ri.
 
-Fotografitë e London Theatre Direct ruhen lokalisht në assets/art. Burimet individuale janë te about.php. Kontrollo lejet e përdorimit para publikimit. Për Shkaba përdoret një ilustrim nga një komedi tjetër.
+Fotografitë e London Theatre Direct ruhen lokalisht në public/assets/art. Burimet individuale janë te public/about.php. Kontrollo lejet e përdorimit para publikimit. Për Shkaba përdoret një ilustrim nga një komedi tjetër.
 
 ## Datëlindja
 Datëlindja ruhet te llogaria dhe mosha minimale kontrollohet sipas ditës së shfaqjes para regjistrimit të rezervimit. Llogaria duhet të ketë datëlindje përpara blerjes kur shfaqja ka kufi moshe.
@@ -38,7 +38,7 @@ Datëlindja ruhet te llogaria dhe mosha minimale kontrollohet sipas ditës së s
 Dy rreshtat e fundit kanë ulëse VIP të grupuara në çifte, me përzgjedhje individuale. Çmimi për ulëse është 1.5 herë çmimi pas ofertës, i rrumbullakosur në cent. Rezervimet e mëparshme ruajnë vlerën e tyre.
 
 ## Paneli i administratorit
-Hap admin/dashboard.php për statistikat e gjithë periudhës. Biletat dhe të hyrat janë shumat e sasisë dhe totalit të rezervimeve të konfirmuara. Numri i përdoruesve përjashton administratorët. Te admin/users.php mund të kërkosh dhe të çaktivizosh ose riaktivizosh llogaritë e zakonshme. Te admin/reviews.php mund të fshehësh, të rikthesh ose të fshish një vlerësim.
+Hap public/admin/dashboard.php për statistikat e gjithë periudhës. Biletat dhe të hyrat janë shumat e sasisë dhe totalit të rezervimeve të konfirmuara. Numri i përdoruesve përjashton administratorët. Te public/admin/users.php mund të kërkosh dhe të çaktivizosh ose riaktivizosh llogaritë e zakonshme. Te public/admin/reviews.php mund të fshehësh, të rikthesh ose të fshish një vlerësim.
 
 ## Gjuhët
 Shqipja është gjuha fillestare. Zgjedhja Shqip / English ruhet në cookie skena_lang për një vit. Tekstet standarde dhe përshkrimet e programit demo përkthehen nga includes/en.php. Për përmbajtje të re, shto tekstin origjinal dhe përkthimin në këtë skedar. Komentet dhe të dhënat personale mbeten origjinale.

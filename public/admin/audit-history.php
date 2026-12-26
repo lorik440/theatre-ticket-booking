@@ -1,11 +1,11 @@
 <?php
-require_once __DIR__ . '/../includes/bootstrap.php';
+require_once __DIR__ . '/../../includes/bootstrap.php';
 
 requireAdmin();
 
 $title = tr('Historiku i rezervimeve');
 
-require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../../includes/header.php';
 ?>
 
 <h2><?= tr('Historiku i rezervimeve') ?></h2>
@@ -32,4 +32,4 @@ foreach (rows('SELECT * FROM auditi_rezervimeve ORDER BY id DESC') as $row):
 </article>
 <?php endforeach ?>
 
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/footer.php'; ?>

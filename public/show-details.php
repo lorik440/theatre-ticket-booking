@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/bootstrap.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
 
 // Ngarko pjesën; nëse nuk ekziston, shfaq 404.
 $play = sql('SELECT * FROM pjeset WHERE id = ?', [$id])->fetch();
@@ -67,7 +67,7 @@ $times = rows(
     [$id]
 );
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <!-- ── Detajet e pjesës ──────────────────────────────────────────────────── -->
@@ -205,4 +205,4 @@ require __DIR__ . '/includes/header.php';
 </a>
 <?php endif ?>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -42,7 +42,7 @@ function uploadPoster(array $file): string|null|false
 
     // Gjenero emër të rastit për të shmangur konflikte dhe sulme path traversal.
     $name = bin2hex(random_bytes(16)) . '.' . $ext;
-    return move_uploaded_file($tmp, __DIR__ . '/../uploads/posters/' . $name)
+    return move_uploaded_file($tmp, __DIR__ . '/../public/uploads/posters/' . $name)
         ? $name
         : false;
 }

@@ -2,8 +2,8 @@ config/key.bin
 data/*.txt
 !data/about.txt
 data/receipts/*.txt
-uploads/posters/*.jpg
-uploads/posters/*.png
+public/uploads/posters/*.jpg
+public/uploads/posters/*.png
 *.log
 /web_ADW_AI_Knowledge/
 AGENTS.md

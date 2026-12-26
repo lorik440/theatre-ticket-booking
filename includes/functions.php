@@ -37,7 +37,7 @@ function go(string $path, string $notice = ''): never
 function stopPage(int $status): never
 {
     http_response_code($status);
-    require __DIR__ . "/../$status.php";
+    require __DIR__ . "/../public/$status.php";
     exit;
 }
 

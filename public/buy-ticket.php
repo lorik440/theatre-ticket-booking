@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/includes/bootstrap.php';
-require_once __DIR__ . '/includes/crypto.php';
-require_once __DIR__ . '/includes/file-tools.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
+require_once __DIR__ . '/../includes/crypto.php';
+require_once __DIR__ . '/../includes/file-tools.php';
 
 // ── Funksionet e procesit të blerjes ────────────────────────────────────
 
@@ -164,6 +164,6 @@ $busy     = array_flip(array_column(
 ));
 $map = array_chunk(range(1, $show['totali_ulseve']), 10);
 
-require __DIR__ . '/includes/header.php';
-require __DIR__ . '/includes/seat-picker.php';
-require __DIR__ . '/includes/footer.php';
+require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../includes/seat-picker.php';
+require __DIR__ . '/../includes/footer.php';

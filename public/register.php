@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/bootstrap.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
 
 $title = tr('Regjistrohu');
 
@@ -36,7 +36,7 @@ if ($post) {
     }
 }
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <form method="post" class="panel">
@@ -78,4 +78,4 @@ require __DIR__ . '/includes/header.php';
     <a href="login.php"><?= tr('Kam llogari · Hyr') ?></a>
 </form>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

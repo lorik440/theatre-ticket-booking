@@ -44,8 +44,8 @@ input{width:100%}button{cursor:pointer}
 <div class="flow"><div>Rezultati SQL</div><i>→</i><div>PHP<br>e() dhe tr()</div><i>→</i><div>HTML dhe CSS</div><i>→</i><div>Shfletuesi<br>JavaScript</div></div>
 <p>GET lexon. POST kontrollon tokenin e sesionit dhe të drejtat. Pas ndryshimit të suksesshëm, serveri zakonisht dërgon 303 dhe shfletuesi lexon faqen e re. Fjalëkalimet ruhen si hash. Emrat dhe komentet dalin në HTML përmes e(). Gjuha dhe tema vijnë nga cookie-t.</p>
 <h3>Diagrami B · Publikimi dhe leximi</h3>
-<div class="flow"><div>Admin<br>new-show.php</div><i>→</i><div>Validimi<br>sallë, datë, foto</div><i>→</i><div>uploads/posters/<br>emër i rastësishëm</div><i>→</i><div>Transaksion<br>pjeset + shfaqjet + ofertat</div><i>→</i><div>Detajet<br>show-details.php</div></div>
-<div class="flow"><div>programi_me_oferta</div><i>→</i><div>upcoming()<br>pjesa dhe mesatarja</div><i>→</i><div>index.php<br>shows.php</div><i>→</i><div>Orari i zgjedhur<br>buy-ticket.php</div></div>
+<div class="flow"><div>Admin<br>public/admin/new-show.php</div><i>→</i><div>Validimi<br>sallë, datë, foto</div><i>→</i><div>public/uploads/posters/<br>emër i rastësishëm</div><i>→</i><div>Transaksion<br>pjeset + shfaqjet + ofertat</div><i>→</i><div>Detajet<br>public/show-details.php</div></div>
+<div class="flow"><div>programi_me_oferta</div><i>→</i><div>upcoming()<br>pjesa dhe mesatarja</div><i>→</i><div>public/index.php<br>public/shows.php</div><i>→</i><div>Orari i zgjedhur<br>public/buy-ticket.php</div></div>
 <p>Fotografia ruhet në disk. DB mban emrin e saj. Nëse transaksioni dështon, faqja e publikimit tenton të heqë foton. Mesazhet e kontaktit kanë rrugë tjetër, nga contact.php te file-tools.php dhe më pas data/messages.txt.</p>
 <h3>Vlerësimet dhe moderimi</h3>
 <div class="flow"><div>Përdoruesi<br>1–5 yje</div><i>→</i><div>reviews.php<br>autor nga sesioni</div><i>→</i><div>vleresimet<br>pjesë + autor</div><i>→</i><div>publik = 1<br>mesatarja dhe lista</div></div>
@@ -69,34 +69,36 @@ input{width:100%}button{cursor:pointer}
 <section id="files"><h2>05 · Harta e skedarëve</h2>
 <p>Filtro sipas emrit, dosjes ose funksionit. Për shembull, kërko “ulëse”, “profil” ose “admin/”.</p>
 <input type="search" id="query" aria-label="Filtro skedarët" placeholder="Kërko në strukturë…"><p id="matches" aria-live="polite"></p>
-<h3>Faqet publike dhe llogaria</h3><table><tr><th>index.php</th><td>Merr oraret e ardhshme. Ndërton rotacionin, ofertat, lidhjet e zhanreve dhe kartat sipas kategorive.</td></tr>
-<tr><th>shows.php</th><td>Filtron sipas datës, titullit dhe zhanrit. Kërkon titullin origjinal dhe përkthimin, pastaj grupon sipas muajit.</td></tr>
-<tr><th>show-details.php</th><td>Lexon pjesën sipas id, merr të gjitha oraret e ardhshme, kufirin e moshës dhe vlerësimet. Ruhet pjesa e fundit në cookie.</td></tr>
-<tr><th>about.php</th><td>Paraqet qëllimin e projektit, autorët, udhëzimet, përgjigjet dhe burimet e fotove.</td></tr>
-<tr><th>contact.php</th><td>Kontrollon emailin dhe mesazhin deri në 2000 karaktere. Shton rresht në skedarin lokal të mesazheve.</td></tr>
-<tr><th>register.php</th><td>Kontrollon emrin, username, datëlindjen, emailin e fjalëkalimin. Regjistron vetëm rolin perdorues.</td></tr>
-<tr><th>login.php</th><td>Kërkon llogari aktive sipas emailit ose username. Verifikon hash-in, rigjeneron sesionin dhe rikthen faqen e kërkuar.</td></tr>
-<tr><th>logout.php</th><td>Pranon POST me token. Zbraz sesionin, heq cookie-n e sesionit dhe kthen ballinën.</td></tr>
-<tr><th>profile.php</th><td>Shfaq të dhënat e llogarisë. Ndryshon emrin, emailin dhe fjalëkalimin. Dy ndryshimet e fundit kërkojnë fjalëkalimin aktual.</td></tr>
-<tr><th>birth-date.php</th><td>Plotëson datëlindjen vetëm kur është NULL, pastaj kthehet te profili ose rezervimi.</td></tr>
-<tr><th>buy-ticket.php</th><td>Koordinon kontrollin e moshës, zgjedhjen e ulëseve, thirrjen e procedurës dhe dëftesën.</td></tr>
-<tr><th>my-tickets.php</th><td>Kërkon hyrje dhe shfaq rezervimet e përdoruesit përmes includes/bookings.php.</td></tr>
-<tr><th>theme.php</th><td>Ndërron temën e errët ose të çelët për 30 ditë përmes POST.</td></tr>
-<tr><th>403.php</th><td>Faqja për veprime të palejuara. Statusin HTTP e cakton stopPage.</td></tr>
-<tr><th>404.php</th><td>Faqja për burime që mungojnë. Përdoret edhe nga router.php.</td></tr>
+<h3>Faqet publike dhe llogaria</h3><table><tr><th>public/index.php</th><td>Merr oraret e ardhshme. Ndërton rotacionin, ofertat, lidhjet e zhanreve dhe kartat sipas kategorive.</td></tr>
+<tr><th>public/index.html</th><td>Ekran i shkurtër ngarkimi që ridrejton te faqja PHP.</td></tr>
+<tr><th>public/shows.php</th><td>Filtron sipas datës, titullit dhe zhanrit. Kërkon titullin origjinal dhe përkthimin, pastaj grupon sipas muajit.</td></tr>
+<tr><th>public/show-details.php</th><td>Lexon pjesën sipas id, merr të gjitha oraret e ardhshme, kufirin e moshës dhe vlerësimet. Ruhet pjesa e fundit në cookie.</td></tr>
+<tr><th>public/about.php</th><td>Paraqet qëllimin e projektit, autorët, udhëzimet, përgjigjet dhe burimet e fotove.</td></tr>
+<tr><th>public/contact.php</th><td>Kontrollon emailin dhe mesazhin deri në 2000 karaktere. Shton rresht në skedarin lokal të mesazheve.</td></tr>
+<tr><th>public/register.php</th><td>Kontrollon emrin, username, datëlindjen, emailin e fjalëkalimin. Regjistron vetëm rolin perdorues.</td></tr>
+<tr><th>public/login.php</th><td>Kërkon llogari aktive sipas emailit ose username. Verifikon hash-in, rigjeneron sesionin dhe rikthen faqen e kërkuar.</td></tr>
+<tr><th>public/logout.php</th><td>Pranon POST me token. Zbraz sesionin, heq cookie-n e sesionit dhe kthen ballinën.</td></tr>
+<tr><th>public/profile.php</th><td>Shfaq të dhënat e llogarisë. Ndryshon emrin, emailin dhe fjalëkalimin. Dy ndryshimet e fundit kërkojnë fjalëkalimin aktual.</td></tr>
+<tr><th>public/birth-date.php</th><td>Plotëson datëlindjen vetëm kur është NULL, pastaj kthehet te profili ose rezervimi.</td></tr>
+<tr><th>public/buy-ticket.php</th><td>Koordinon kontrollin e moshës, zgjedhjen e ulëseve, thirrjen e procedurës dhe dëftesën.</td></tr>
+<tr><th>public/my-tickets.php</th><td>Kërkon hyrje dhe shfaq rezervimet e përdoruesit përmes includes/bookings.php.</td></tr>
+<tr><th>public/theme.php</th><td>Ndërron temën e errët ose të çelët për 30 ditë përmes POST.</td></tr>
+<tr><th>public/403.php</th><td>Faqja për veprime të palejuara. Statusin HTTP e cakton stopPage.</td></tr>
+<tr><th>public/404.php</th><td>Faqja për burime që mungojnë. Përdoret edhe nga router.php.</td></tr>
+<tr><th>public/.htaccess</th><td>Konfiguron faqen hyrëse, çaktivizon listimin dhe lejon kërkesat publike.</td></tr>
 <tr><th>router.php</th><td>Për serverin lokal PHP lejon vetëm faqet publike dhe skedarët statikë të pritshëm. Nuk përdoret nga Apache.</td></tr>
 <tr><th>start.ps1</th><td>Nis PHP-në e XAMPP në 127.0.0.1 me port 8765.</td></tr>
 <tr><th>README.md</th><td>Nisja, rendi i instalimit, kufizimet dhe udhëzimet e demonstrimit.</td></tr>
 <tr><th>.gitignore</th><td>Përjashton çelësin, të dhënat private, fotot e ngarkuara dhe log-et nga Git.</td></tr></table>
-<h3>Administrimi</h3><table><tr><th>admin/dashboard.php</th><td>Llogarit SUM(sasia) dhe SUM(totali) për statusin konfirmuar. Numëron klientët dhe vlerësimet. Rendit pesë pjesët me më shumë bileta.</td></tr>
-<tr><th>admin/new-show.php</th><td>Krijon pjesën, orarin dhe ofertën opsionale në një transaksion. Heq foton e sapongarkuar nëse ruajtja dështon.</td></tr>
-<tr><th>admin/shows-manage.php</th><td>Shton ose redakton përmbajtjen e pjesës dhe posterin. Nuk fshin pjesë me orare. Kontrollon zgjatjen e kohës.</td></tr>
-<tr><th>admin/performances-manage.php</th><td>Lidh pjesën me sallën, datën, çmimin dhe kapacitetin. Orari me rezervime ruhet për historik.</td></tr>
-<tr><th>admin/offers.php</th><td>Vendos zbritje deri në 90% për orarin. Zero e heq ofertën. Kontrollon çmimin pas rrumbullakimit.</td></tr>
-<tr><th>admin/bookings-list.php</th><td>Pas kontrollit të rolit aktivizon pamjen e të gjitha rezervimeve dhe anulimin administrativ.</td></tr>
-<tr><th>admin/audit-history.php</th><td>Lexon historinë e krijimit, ndryshimit dhe fshirjes së rezervimeve nga trigger-at.</td></tr>
-<tr><th>admin/users.php</th><td>Kërkon sipas emrit, username ose emailit. Aktivizon dhe çaktivizon vetëm llogaritë e klientëve.</td></tr>
-<tr><th>admin/reviews.php</th><td>Filtron, fsheh, ripublikon ose fshin vlerësime sipas pjesës dhe autorit.</td></tr></table>
+<h3>Administrimi</h3><table><tr><th>public/admin/dashboard.php</th><td>Llogarit SUM(sasia) dhe SUM(totali) për statusin konfirmuar. Numëron klientët dhe vlerësimet. Rendit pesë pjesët me më shumë bileta.</td></tr>
+<tr><th>public/admin/new-show.php</th><td>Krijon pjesën, orarin dhe ofertën opsionale në një transaksion. Heq foton e sapongarkuar nëse ruajtja dështon.</td></tr>
+<tr><th>public/admin/shows-manage.php</th><td>Shton ose redakton përmbajtjen e pjesës dhe posterin. Nuk fshin pjesë me orare. Kontrollon zgjatjen e kohës.</td></tr>
+<tr><th>public/admin/performances-manage.php</th><td>Lidh pjesën me sallën, datën, çmimin dhe kapacitetin. Orari me rezervime ruhet për historik.</td></tr>
+<tr><th>public/admin/offers.php</th><td>Vendos zbritje deri në 90% për orarin. Zero e heq ofertën. Kontrollon çmimin pas rrumbullakimit.</td></tr>
+<tr><th>public/admin/bookings-list.php</th><td>Pas kontrollit të rolit aktivizon pamjen e të gjitha rezervimeve dhe anulimin administrativ.</td></tr>
+<tr><th>public/admin/audit-history.php</th><td>Lexon historinë e krijimit, ndryshimit dhe fshirjes së rezervimeve nga trigger-at.</td></tr>
+<tr><th>public/admin/users.php</th><td>Kërkon sipas emrit, username ose emailit. Aktivizon dhe çaktivizon vetëm llogaritë e klientëve.</td></tr>
+<tr><th>public/admin/reviews.php</th><td>Filtron, fsheh, ripublikon ose fshin vlerësime sipas pjesës dhe autorit.</td></tr></table>
 <h3>Kodi i përbashkët</h3><table><tr><th>includes/bootstrap.php</th><td>Përcakton zonën Europe/Berlin dhe adresën bazë. Ngarkon funksionet, gjuhën, lidhjen PDO, sesionin, id dhe temën.</td></tr>
 <tr><th>includes/error-handler.php</th><td>Regjistron gabimet në log. Përjashtimet japin përgjigje 500 me tekst të shkurtër.</td></tr>
 <tr><th>includes/functions.php</th><td>Ndihmësit sql, rows, e, go dhe stopPage. Formatimi i datave, posteri, kodi i ulëses, programi dhe çmimi.</td></tr>
@@ -118,20 +120,20 @@ input{width:100%}button{cursor:pointer}
 <tr><th>database/02-procedurat.sql</th><td>Krijon pamjen e çmimeve me oferta dhe procedurat për rezervim, anulim dhe biletat personale.</td></tr>
 <tr><th>database/03-triggerat.sql</th><td>Regjistron ndryshimet, liron ulëset pas anulimit dhe kontrollon moshën minimale.</td></tr>
 <tr><th>database/04-te-dhenat-demo.sql</th><td>Shton njëmbëdhjetë pjesë demo, oraret dhe ofertat me data relative ndaj importit.</td></tr></table>
-<h3>Pamja, konfigurimi dhe skedarët lokalë</h3><table><tr><th>assets/css/style.css</th><td>Ngjyrat, temat, pamja responsive, kartat, harta, profili, paneli dhe formularët.</td></tr>
-<tr><th>assets/js/main.js</th><td>Rotacioni çdo 6.5 sekonda, pauza, përzgjedhja e ulëseve, totali në cent dhe etiketa e pagesës.</td></tr>
-<tr><th>assets/js/preview.js</th><td>Paraqet foton lokale, titullin, datat, moshën dhe çmimin para publikimit.</td></tr>
-<tr><th>assets/art/</th><td>crown.jpeg për Hamletin, bird.png për Shkaba, swan.jpeg për baletin dhe mask.jpeg për Rigoleton. Posterat e tjerë janë matilda.jpeg, mamma.jpeg, lion.jpeg, wicked.jpeg, les.png, mouse.jpeg dhe witness.jpeg.</td></tr>
-<tr><th>assets/art/*.svg</th><td>bird, crown, mask dhe swan janë ilustrime rezervë. ticket-demo.svg është QR dekorative pa përmbajtje bilete.</td></tr>
+<h3>Pamja, konfigurimi dhe skedarët lokalë</h3><table><tr><th>public/assets/css/style.css</th><td>Ngjyrat, temat, pamja responsive, kartat, harta, profili, paneli dhe formularët.</td></tr>
+<tr><th>public/assets/js/main.js</th><td>Rotacioni çdo 6.5 sekonda, pauza, përzgjedhja e ulëseve, totali në cent dhe etiketa e pagesës.</td></tr>
+<tr><th>public/assets/js/preview.js</th><td>Paraqet foton lokale, titullin, datat, moshën dhe çmimin para publikimit.</td></tr>
+<tr><th>public/assets/art/</th><td>crown.jpeg për Hamletin, bird.png për Shkaba, swan.jpeg për baletin dhe mask.jpeg për Rigoleton. Posterat e tjerë janë matilda.jpeg, mamma.jpeg, lion.jpeg, wicked.jpeg, les.png, mouse.jpeg dhe witness.jpeg.</td></tr>
+<tr><th>public/assets/art/*.svg</th><td>bird, crown, mask dhe swan janë ilustrime rezervë. ticket-demo.svg është QR dekorative pa përmbajtje bilete.</td></tr>
 <tr><th>config/database.php</th><td>PDO me utf8mb4, përjashtime dhe prepared statements native. Lexon THEATRE_DB_HOST, THEATRE_DB, THEATRE_USER dhe THEATRE_PASSWORD.</td></tr>
 <tr><th>config/key.bin</th><td>Çelësi privat 32 bajte i kodeve të biletave. Duhet kopje rezervë private. Mos e shpërnda.</td></tr>
 <tr><th>data/about.txt</th><td>Teksti hyrës i faqes Rreth nesh.</td></tr>
 <tr><th>data/messages.txt</th><td>Krijohet pas kontaktit të parë. Çdo rresht mban kohën, emailin dhe mesazhin.</td></tr>
 <tr><th>data/receipts/</th><td>Skedarë privatë me numrin e rezervimit, orarin, sasinë, totalin, kohën dhe vendet. Dëftesa pasqyron momentin e blerjes.</td></tr>
-<tr><th>uploads/posters/</th><td>Fotot JPG ose PNG të ngarkuara nga administratori. Në DB ruhet emri i skedarit.</td></tr>
-<tr><th>uploads/.htaccess</th><td>Çaktivizon listimin e dosjes dhe bllokon skriptet PHP në Apache.</td></tr>
+<tr><th>public/uploads/posters/</th><td>Fotot JPG ose PNG të ngarkuara nga administratori. Në DB ruhet emri i skedarit.</td></tr>
+<tr><th>public/uploads/.htaccess</th><td>Çaktivizon listimin e dosjes dhe bllokon skriptet PHP në Apache.</td></tr>
 <tr><th>Dosjet private / .htaccess</th><td>config, data, database, docs, includes, tests dhe tools bllokojnë qasjen direkte në Apache kur AllowOverride është aktiv.</td></tr>
-<tr><th>.gitkeep</th><td>Mban data/receipts dhe uploads/posters në strukturë kur janë bosh.</td></tr>
+<tr><th>.gitkeep</th><td>Mban data/receipts dhe public/uploads/posters në strukturë kur janë bosh.</td></tr>
 <tr><th>tools/create-user.php</th><td>Komandë CLI për krijimin e një llogarie me emër, email dhe rol. Kthen një fjalëkalim të rastësishëm.</td></tr>
 <tr><th>tools/export-schema.php</th><td>Eksporton skemën aktuale në dalje standarde. Nuk përfshin përdorues ose rezervime. Importohet në një DB bosh të zgjedhur.</td></tr>
 <tr><th>tests/run-tests.php</th><td>Kërkesa HTTP me cookie, kontrolle të databazës dhe pohime të rezultateve. Lejon vetëm emrin e DB të provës.</td></tr>

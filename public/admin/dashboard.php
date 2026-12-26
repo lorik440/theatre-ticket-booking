@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../includes/bootstrap.php';
+require_once __DIR__ . '/../../includes/bootstrap.php';
 
 requireAdmin();
 
@@ -41,7 +41,7 @@ $ranking = rows(
      LIMIT 5"
 );
 
-require __DIR__ . '/../includes/header.php';
+require __DIR__ . '/../../includes/header.php';
 ?>
 
 <small><?= tr('Administrimi ·') ?> <?= date('d.m.Y') ?></small>
@@ -91,4 +91,4 @@ require __DIR__ . '/../includes/header.php';
     <?php endforeach ?>
 </article>
 
-<?php require __DIR__ . '/../includes/footer.php'; ?>
+<?php require __DIR__ . '/../../includes/footer.php'; ?>

@@ -1,9 +1,9 @@
 <?php
-require_once __DIR__ . '/includes/bootstrap.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
 
 $shows = upcoming();
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 
 // ── Karusel ─────────────────────────────────────────────────────────────────
 // Zgjidh deri në 6 shfaqje: një nga çdo zhanër, shfaqja me poster vjen e para.
@@ -79,7 +79,7 @@ $slides = array_slice(array_values($slides), 0, 6);
 <h1><?= tr('Mirë se erdhe në Skena') ?></h1>
 <?php endif ?>
 
-<?php require __DIR__ . '/includes/search.php'; ?>
+<?php require __DIR__ . '/../includes/search.php'; ?>
 
 <!-- ── Ofertat aktuale ───────────────────────────────────────────────────── -->
 <section id="ofertat">
@@ -142,7 +142,7 @@ foreach ($shows as $show) {
             <?= tr('Shiko të gjitha (') ?><?= count($shows) ?>) →
         </a>
     </div>
-    <?php require __DIR__ . '/includes/cards.php'; ?>
+    <?php require __DIR__ . '/../includes/cards.php'; ?>
 </section>
 <?php endforeach ?>
 
@@ -176,4 +176,4 @@ foreach ($shows as $show) {
     </details>
 </section>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

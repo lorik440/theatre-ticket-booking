@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../includes/bootstrap.php';
+require_once __DIR__ . '/../../includes/bootstrap.php';
 
 requireAdmin();
 
@@ -7,4 +7,4 @@ requireAdmin();
 $all   = true;
 $title = tr('Të gjitha rezervimet');
 
-require __DIR__ . '/../includes/bookings.php';
+require __DIR__ . '/../../includes/bookings.php';

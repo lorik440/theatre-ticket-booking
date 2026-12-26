@@ -1,14 +1,14 @@
 <?php
-require_once __DIR__ . '/includes/bootstrap.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
 
 $title = tr('Rreth nesh');
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="intro">
     <small><?= tr('Rreth nesh') ?></small>
     <h1><?= tr('Teatri më pranë teje') ?></h1>
-    <p><?= e(tr(trim(file_get_contents(__DIR__ . '/data/about.txt')))) ?></p>
+    <p><?= e(tr(trim(file_get_contents(__DIR__ . '/../data/about.txt')))) ?></p>
     <a class="btn" href="shows.php"><?= tr('Shfleto programin →') ?></a>
 </section>
 
@@ -74,4 +74,4 @@ require __DIR__ . '/includes/header.php';
     <?= tr('. Skena nuk përfaqëson produksionet londineze.') ?>
 </p>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
